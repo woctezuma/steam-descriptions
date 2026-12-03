@@ -6,7 +6,6 @@ import spacy
 from gensim.corpora import Dictionary
 from gensim.models import (
     HdpModel,
-    KeyedVectors,
     LdaModel,
     LsiModel,
     RpModel,
@@ -119,31 +118,16 @@ def main(
         model = HdpModel(pre_processed_corpus, id2word=dct)
 
     elif chosen_model_name == 'word2vec':
-        use_a_lot_of_ram = False
-
-        if use_a_lot_of_ram:
-            model = None
-
-            print('Loading Word2Vec based on Google News')
-            # Warning: this takes a lot of time and uses a ton of RAM!
-            wv = KeyedVectors.load_word2vec_format(
-                'data/GoogleNews-vectors-negative300.bin.gz',
-                binary=True,
-            )
+        if use_spacy:
+            print('Using Word2Vec with spaCy')
         else:
-            if use_spacy:
-                print('Using Word2Vec with spaCy')
-            else:
-                print('Training Word2Vec')
-
-                model = Word2Vec(documents)
-
-                wv = model.wv
+            print('Training Word2Vec')
+            model = Word2Vec(documents)
+            wv = model.wv
 
         if not use_spacy:
             wv.init_sims(replace=normalize_vectors)
-
-            index2word_set = set(wv.index2word)
+            index2word_set = set(wv.index_to_key)
 
     else:
         print('No model specified.')
@@ -177,12 +161,7 @@ def main(
 
     for query_count, query_app_id in enumerate(query_app_ids):
         print(
-            '[{}/{}] Query appID: {} ({})'.format(
-                query_count + 1,
-                len(query_app_ids),
-                query_app_id,
-                get_app_name(query_app_id, game_names),
-            ),
+            f'[{query_count + 1}/{len(query_app_ids)}] Query appID: {query_app_id} ({get_app_name(query_app_id, game_names)})',
         )
 
         query = steam_tokens[str(query_app_id)]
@@ -228,12 +207,7 @@ def main(
 
                     if (counter % 1000) == 0:
                         print(
-                            '[{}/{}] appID = {} ({})'.format(
-                                counter,
-                                num_games,
-                                app_id,
-                                game_names[app_id],
-                            ),
+                            f'[{counter}/{num_games}] appID = {app_id} ({game_names[app_id]})',
                         )
 
                     reference_sentence = steam_tokens[app_id]

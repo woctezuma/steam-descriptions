@@ -45,18 +45,12 @@ def compute_retrieval_score_based_on_sharing_meta_data(
                 retrieval_score += current_retrieval_score
                 if verbose:
                     print(
-                        '[appID={}] retrieval score based on sharing meta-data = {}'.format(
-                            query_app_id,
-                            current_retrieval_score,
-                        ),
+                        f'[appID={query_app_id}] retrieval score based on sharing meta-data = {current_retrieval_score}',
                     )
                 break
 
     print(
-        'Total retrieval score based on sharing {} = {}'.format(
-            meta_data_str,
-            retrieval_score,
-        ),
+        f'Total retrieval score based on sharing {meta_data_str} = {retrieval_score}',
     )
 
     return retrieval_score

@@ -14,6 +14,7 @@ def reformat_similarity_scores_for_wmd(similarity_scores_as_tuples, candidates):
     for app_id, my_tuple in zip(
         candidates,
         sorted(similarity_scores_as_tuples, key=operator.itemgetter(0)),
+        strict=False,
     ):
         similarity_scores[app_id] = my_tuple[1]
 

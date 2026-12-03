@@ -63,12 +63,7 @@ def match_queries(
 
     for query_count, query_app_id in enumerate(query_app_ids):
         print(
-            '[{}/{}] Query appID: {} ({})'.format(
-                query_count + 1,
-                len(query_app_ids),
-                query_app_id,
-                get_app_name(query_app_id, game_names),
-            ),
+            f'[{query_count + 1}/{len(query_app_ids)}] Query appID: {query_app_id} ({get_app_name(query_app_id, game_names)})',
         )
 
         try:
@@ -166,7 +161,7 @@ def export_for_javascript_visualization(
         f.write('var nodes= [\n')
 
         for game_name in displayed_game_names:
-            fixed_game_name = game_name.replace('"', '\'')
+            fixed_game_name = game_name.replace('"', "'")
             current_str = '{"name":"' + fixed_game_name + '"},\n'
             f.write(current_str)
 

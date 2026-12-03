@@ -295,10 +295,7 @@ def compute_retrieval_score(
                 retrieval_score += current_retrieval_score
                 if verbose:
                     print(
-                        '[appID={}] retrieval score = {}'.format(
-                            query_app_id,
-                            current_retrieval_score,
-                        ),
+                        f'[appID={query_app_id}] retrieval score = {current_retrieval_score}',
                     )
                 break
 

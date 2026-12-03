@@ -31,7 +31,7 @@ def load_embedding_app_ids():
         app_id_list_as_str = f.readlines()[0].strip()
 
     app_id_list = [
-        int(app_id.strip('\'')) for app_id in app_id_list_as_str.strip('[]').split(', ')
+        int(app_id.strip("'")) for app_id in app_id_list_as_str.strip('[]').split(', ')
     ]
 
     return app_id_list

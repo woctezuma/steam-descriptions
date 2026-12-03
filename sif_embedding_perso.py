@@ -127,12 +127,7 @@ def retrieve_similar_store_descriptions(
 
             if (counter % 1000) == 0:
                 print(
-                    '[{}/{}] appID = {} ({})'.format(
-                        counter,
-                        num_games,
-                        app_id,
-                        game_names[app_id],
-                    ),
+                    f'[{counter}/{num_games}] appID = {app_id} ({game_names[app_id]})',
                 )
 
             reference_sentence = steam_tokens[app_id]
@@ -183,12 +178,7 @@ def retrieve_similar_store_descriptions(
 
             if (counter % 1000) == 0:
                 print(
-                    '[{}/{}] appID = {} ({})'.format(
-                        counter,
-                        num_games,
-                        app_id,
-                        game_names[app_id],
-                    ),
+                    f'[{counter}/{num_games}] appID = {app_id} ({game_names[app_id]})',
                 )
 
             reference_sentence = steam_tokens[app_id]

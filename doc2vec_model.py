@@ -269,12 +269,7 @@ def apply_pipeline(
                         query_tag,
                     )
                     print(
-                        'Similarity = {:.0%} for tag {} vs. appID {} ({})'.format(
-                            sim,
-                            query_tag,
-                            query_app_id,
-                            game_names[query_app_id],
-                        ),
+                        f'Similarity = {sim:.0%} for tag {query_tag} vs. appID {query_app_id} ({game_names[query_app_id]})',
                     )
                 except KeyError:
                     pass

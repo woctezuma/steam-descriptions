@@ -1,0 +1,106 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "steam-descriptions"
+version = "0.1.0"
+description = "Retrieve semantically similar Steam games based on store descriptions"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "gensim>=4.3",
+    "numpy>=1.26",
+    "scikit-learn>=1.4",
+    "scipy>=1.11",
+    "spacy>=3.7",
+    "steamspypi>=1.1",
+    "steamtags>=0.1",
+    "matplotlib>=3.8",
+    "pyemd>=1.0",
+    "sentence-transformers>=2.7",
+    "rank-bm25>=0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.1",
+    "ruff>=0.4",
+]
+
+[tool.setuptools]
+py-modules = [
+    "benchmark_utils",
+    "doc2vec_model",
+    "export_tfidf_for_javascript_visualization",
+    "find_unique_games",
+    "hard_coded_ground_truth",
+    "sentence_baseline",
+    "sentence_models",
+    "sif_embedding_perso",
+    "sim_algo",
+    "steam_spy_based_ground_truth",
+    "universal_sentence_encoder",
+    "utils",
+    "word_model",
+    "word_mover_similarity",
+    "SIF_embedding",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+]
+ignore = [
+    "E501",  # line too long (handled by formatter)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+    "benchmark_utils",
+    "doc2vec_model",
+    "export_tfidf_for_javascript_visualization",
+    "find_unique_games",
+    "hard_coded_ground_truth",
+    "sentence_baseline",
+    "sentence_models",
+    "sif_embedding_perso",
+    "sim_algo",
+    "steam_spy_based_ground_truth",
+    "universal_sentence_encoder",
+    "utils",
+    "word_model",
+    "word_mover_similarity",
+    "SIF_embedding",
+]
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "--cov=. --cov-report=term-missing"
+
+[tool.coverage.run]
+omit = ["tests/*", "*/__init__.py"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]

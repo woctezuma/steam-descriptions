@@ -62,12 +62,7 @@ def compute_similarity_with_all_other_steam_sentences(
 
         if (counter % 1000) == 0:
             print(
-                '[{}/{}] appID = {} ({})'.format(
-                    counter,
-                    num_games,
-                    app_id,
-                    game_names[app_id],
-                ),
+                f'[{counter}/{num_games}] appID = {app_id} ({game_names[app_id]})',
             )
 
         reference_sentence = steam_tokens[app_id]
@@ -125,20 +120,11 @@ def print_most_similar_sentences(
         if verbose:
             try:
                 print(
-                    '{:2}) similarity: {:.1%} ; appID: {} ({})'.format(
-                        counter,
-                        sim_value,
-                        store_url,
-                        game_names[app_id],
-                    ),
+                    f'{counter:2}) similarity: {sim_value:.1%} ; appID: {store_url} ({game_names[app_id]})',
                 )
             except KeyError:
                 print(
-                    '{:2}) similarity: {:.1%} ; tag: {}'.format(
-                        counter,
-                        sim_value,
-                        app_id,
-                    ),
+                    f'{counter:2}) similarity: {sim_value:.1%} ; tag: {app_id}',
                 )
 
         similar_app_ids.append(app_id)

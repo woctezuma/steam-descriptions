@@ -35,12 +35,7 @@ def populate_database(
             continue
 
         print(
-            '[{}/{}] Query appID: {} ({})'.format(
-                query_count + 1,
-                len(query_app_ids),
-                query_app_id,
-                get_app_name(query_app_id, game_names),
-            ),
+            f'[{query_count + 1}/{len(query_app_ids)}] Query appID: {query_app_id} ({get_app_name(query_app_id, game_names)})',
         )
 
         query = steam_tokens[str(query_app_id)]
@@ -100,9 +95,8 @@ def get_small_banner_url(app_id):
 
 
 def get_bb_code_linked_image(app_id):
-    bb_code_linked_image = '[URL={}][IMG]{}[/IMG][/URL]'.format(
-        get_store_url(app_id),
-        get_small_banner_url(app_id),
+    bb_code_linked_image = (
+        f'[URL={get_store_url(app_id)}][IMG]{get_small_banner_url(app_id)}[/IMG][/URL]'
     )
     return bb_code_linked_image
 
@@ -146,12 +140,7 @@ def print_unique_games(
                     print(get_bb_code_linked_image(app_id), end=end_of_entry)
             else:
                 print(
-                    '{}) similarity = {:.2f} ; appID = {} ({})'.format(
-                        counter + 1,
-                        similarity_value,
-                        app_id,
-                        app_name,
-                    ),
+                    f'{counter + 1}) similarity = {similarity_value:.2f} ; appID = {app_id} ({app_name})',
                 )
 
     return unique_app_ids
@@ -201,12 +190,10 @@ def main(
         )
         similarity_threshold = sorted_similarity_values[num_output]
         print(
-            'Similarity threshold is automatically set to {:.2f}'.format(
-                similarity_threshold,
-            ),
+            f'Similarity threshold is automatically set to {similarity_threshold:.2f}',
         )
 
-    unique_app_ids = print_unique_games(
+    print_unique_games(
         sim_dict,
         similarity_threshold,
         game_names,
