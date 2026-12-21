@@ -80,6 +80,7 @@ def retrieve_similar_games(
         query_app_ids = load_benchmarked_app_ids(append_hard_coded_app_ids=True)
 
     app_id_to_idx = {app_id: i for i, app_id in enumerate(app_ids)}
+    embedding_norms = np.linalg.norm(embeddings, axis=1)
     matches_as_app_ids = []
 
     for query_count, query_app_id in enumerate(query_app_ids):
@@ -92,10 +93,18 @@ def retrieve_similar_games(
         query_idx = app_id_to_idx[str_id]
         query_emb = embeddings[query_idx]
 
-        similarities = embeddings @ query_emb
-        similarities[query_idx] = -np.inf
+        dot_products = embeddings @ query_emb
+        denominators = embedding_norms * np.linalg.norm(query_emb)
+        similarities = np.divide(
+            dot_products,
+            denominators,
+            out=np.zeros_like(dot_products, dtype=np.float64),
+            where=denominators > 0,
+        )
 
-        top_indices = np.argsort(similarities)[::-1][: config.num_neighbors]
+        ranked_indices = np.argsort(similarities)[::-1]
+        ranked_indices = ranked_indices[ranked_indices != query_idx]
+        top_indices = ranked_indices[: config.num_neighbors]
         similar_app_ids = [app_ids[i] for i in top_indices]
 
         logger.info(
