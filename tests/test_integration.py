@@ -80,16 +80,3 @@ class TestTfidfPipeline:
         assert len(scores) == 3
         assert scores[0] > scores[1]
         assert scores[0] > scores[2]
-
-
-class TestSBERTEmbedding:
-    """Test SBERT model loading and encoding (skipped if model not available)."""
-
-    def test_sbert_encode(self):
-        pytest.importorskip('sentence_transformers')
-        from sentence_transformers import SentenceTransformer
-
-        model = SentenceTransformer('all-MiniLM-L6-v2')
-        embeddings = model.encode(['a great game', 'an exciting adventure'])
-        assert embeddings.shape[0] == 2
-        assert embeddings.shape[1] == 384

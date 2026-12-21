@@ -33,10 +33,12 @@ dev = [
 [tool.setuptools]
 py-modules = [
     "benchmark_utils",
+    "bm25_baseline",
     "doc2vec_model",
     "export_tfidf_for_javascript_visualization",
     "find_unique_games",
     "hard_coded_ground_truth",
+    "sbert_baseline",
     "sentence_baseline",
     "sentence_models",
     "sif_embedding_perso",
@@ -69,10 +71,12 @@ ignore = [
 [tool.ruff.lint.isort]
 known-first-party = [
     "benchmark_utils",
+    "bm25_baseline",
     "doc2vec_model",
     "export_tfidf_for_javascript_visualization",
     "find_unique_games",
     "hard_coded_ground_truth",
+    "sbert_baseline",
     "sentence_baseline",
     "sentence_models",
     "sif_embedding_perso",

@@ -14,7 +14,7 @@ This repository contains Python code to retrieve semantically similar Steam game
 -   Install the required packages:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install .
 ```
 
 ## Method
